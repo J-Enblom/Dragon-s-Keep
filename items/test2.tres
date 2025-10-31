@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Equipable" load_steps=3 format=3 uid="uid://db3op7t3blnva"]
+
+[ext_resource type="Script" uid="uid://65y11p8y0wbv" path="res://items/equipable.gd" id="1_b4aeq"]
+[ext_resource type="Texture2D" uid="uid://bbsy0fg3majww" path="res://assets/icons/armor.png" id="2_3wmsr"]
+
+[resource]
+script = ExtResource("1_b4aeq")
+armor = 1
+health = 1
+name = "chestplate"
+texture = ExtResource("2_3wmsr")
+metadata/_custom_type_script = "uid://65y11p8y0wbv"

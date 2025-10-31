@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://d4kms8i1hs11l"]
+
+[ext_resource type="PackedScene" uid="uid://b4cpl7ar55r80" path="res://assets/weapons/Skeleton_Blade.gltf" id="1_4xkd4"]
+
+[node name="Skeleton_Blade2" instance=ExtResource("1_4xkd4")]

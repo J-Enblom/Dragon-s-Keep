@@ -1,0 +1,34 @@
+[gd_scene load_steps=3 format=3 uid="uid://dj2dog4nehkes"]
+
+[ext_resource type="Script" uid="uid://cxnx5yettm2gu" path="res://items/inventory/inv_ui_slot.gd" id="1_5n4pq"]
+[ext_resource type="Texture2D" uid="uid://d10kyppsri77d" path="res://assets/inventory/inventory-slot.png" id="1_y2qjv"]
+
+[node name="inv_UI_slot" type="Button"]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(64, 64)
+offset_right = 64.0
+offset_bottom = 64.0
+script = ExtResource("1_5n4pq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(4, 4)
+texture = ExtResource("1_y2qjv")
+centered = false
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="item_display" type="Sprite2D" parent="CenterContainer/Panel"]
+position = Vector2(-8, -8)
+centered = false
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

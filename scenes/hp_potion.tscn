@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4bu0gblk83ox"]
+
+[ext_resource type="PackedScene" uid="uid://dl5dgoxgatsol" path="res://assets/objects/bottle_C_green.gltf" id="1_hxnda"]
+[ext_resource type="Script" uid="uid://rvvl1xii02k5" path="res://scripts/hp_potion.gd" id="2_gwdel"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_hxnda"]
+viewport_path = NodePath("bottle_C_green/StaticBody3D/SubViewport")
+
+[node name="hp_potion" instance=ExtResource("1_hxnda")]
+
+[node name="StaticBody3D" parent="bottle_C_green" index="0"]
+script = ExtResource("2_gwdel")
+prompt_message = "Drink"
+
+[node name="SubViewport" type="SubViewport" parent="bottle_C_green/StaticBody3D" index="1"]
+transparent_bg = true
+
+[node name="Prompt" type="Label" parent="bottle_C_green/StaticBody3D/SubViewport" index="0"]
+visible = false
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -56.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "Prompt
+[KEY]"
+horizontal_alignment = 1
+
+[node name="Sprite3D" type="Sprite3D" parent="bottle_C_green/StaticBody3D" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.654305, 0.0119175315)
+texture = SubResource("ViewportTexture_hxnda")

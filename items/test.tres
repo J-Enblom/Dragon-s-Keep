@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Gold" load_steps=3 format=3 uid="uid://bnv3m80p5e555"]
+
+[ext_resource type="Script" uid="uid://bc6j8nb3mcq7f" path="res://items/gold.gd" id="1_8w8dx"]
+[ext_resource type="Texture2D" uid="uid://bp20e7j5p2db3" path="res://assets/icons/coins.png" id="2_sofjl"]
+
+[resource]
+script = ExtResource("1_8w8dx")
+value = 5
+name = "test"
+texture = ExtResource("2_sofjl")
+metadata/_custom_type_script = "uid://bc6j8nb3mcq7f"

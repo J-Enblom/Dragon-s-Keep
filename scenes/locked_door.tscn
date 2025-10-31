@@ -1,0 +1,86 @@
+[gd_scene load_steps=9 format=3 uid="uid://c5u26di8xielc"]
+
+[ext_resource type="PackedScene" uid="uid://bbhp5qae4c8ux" path="res://assets/objects/wall_doorway.gltf" id="1_ql41k"]
+[ext_resource type="Script" uid="uid://cctkx53vniu5i" path="res://scripts/door.gd" id="2_l08xa"]
+[ext_resource type="AudioStream" uid="uid://d1ui8fwvvrds7" path="res://assets/sounds/sound_effects/Minecraft Door (Open and Close) - Sound Effect (HD).mp3" id="3_3lja2"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_uvdjg"]
+viewport_path = NodePath("wall_doorway/wall_doorway_door/StaticBody3D/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_83dcw"]
+viewport_path = NodePath("wall_doorway/wall_doorway_door/StaticBody3D/SubViewport")
+
+[sub_resource type="Animation" id="Animation_la1wf"]
+length = 0.001
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("wall_doorway/wall_doorway_door")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_83dcw"]
+resource_name = "open"
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("wall_doorway/wall_doorway_door")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0.033333335, 1, 0, 0, 0, 1, 1, 1, 0, -0.84689, 0, 0.53176814)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_18pbm"]
+_data = {
+&"RESET": SubResource("Animation_la1wf"),
+&"open": SubResource("Animation_83dcw")
+}
+
+[node name="locked_door" instance=ExtResource("1_ql41k")]
+
+[node name="StaticBody3D" parent="wall_doorway/wall_doorway_door" index="0"]
+collision_layer = 257
+collision_mask = 257
+script = ExtResource("2_l08xa")
+locked = true
+prompt_message = "Unlock"
+
+[node name="SubViewport" type="SubViewport" parent="wall_doorway/wall_doorway_door/StaticBody3D" index="1"]
+transparent_bg = true
+
+[node name="Prompt" type="Label" parent="wall_doorway/wall_doorway_door/StaticBody3D/SubViewport" index="0"]
+visible = false
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -56.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "Prompt
+[KEY]"
+horizontal_alignment = 1
+
+[node name="Sprite3D" type="Sprite3D" parent="wall_doorway/wall_doorway_door/StaticBody3D" index="2"]
+transform = Transform3D(-0.9999619, 0, -0.008726574, 0, 1, 0, 0.008726574, 0, -0.9999619, 0.77850187, 1.7366128, -0.3745724)
+texture = SubResource("ViewportTexture_uvdjg")
+
+[node name="Sprite3D2" type="Sprite3D" parent="wall_doorway/wall_doorway_door/StaticBody3D" index="3"]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.78651285, 1.7366128, 0.4909888)
+texture = SubResource("ViewportTexture_83dcw")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="wall_doorway/wall_doorway_door/StaticBody3D" index="4"]
+stream = ExtResource("3_3lja2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="wall_doorway/wall_doorway_door/StaticBody3D" index="5"]
+root_node = NodePath("../../../..")
+libraries = {
+&"": SubResource("AnimationLibrary_18pbm")
+}
+
+[connection signal="interacted" from="wall_doorway/wall_doorway_door/StaticBody3D" to="wall_doorway/wall_doorway_door/StaticBody3D" method="_on_interacted"]

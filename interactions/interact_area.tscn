@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://ct3rhx87avsly"]
+
+[ext_resource type="Script" uid="uid://c8mmb6fwt4vcb" path="res://interactions/interact_area.gd" id="1_4mehk"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4mehk"]
+height = 0.3840332
+radius = 0.77197266
+
+[node name="InteractArea" type="Area3D"]
+collision_layer = 256
+collision_mask = 256
+priority = 1
+script = ExtResource("1_4mehk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+shape = SubResource("CylinderShape3D_4mehk")
+debug_color = Color(0.665073, 0.45194197, 0.6439367, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_area_3d_body_exited"]

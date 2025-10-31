@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://ctjt6ytqghwgy"]
+
+[ext_resource type="Script" uid="uid://d35r60aj0fuj0" path="res://addons/SimpleDungeons/DungeonRoom3D.gd" id="1_rb8ey"]
+[ext_resource type="PackedScene" uid="uid://jjuhewafsywc" path="res://assets/objects/wall.gltf" id="3_h0v2e"]
+[ext_resource type="PackedScene" uid="uid://bkuwvmo6xkujk" path="res://scenes/floor_tile.tscn" id="4_748pr"]
+[ext_resource type="PackedScene" uid="uid://crppn5o62xn43" path="res://scenes/wall_opening.tscn" id="5_burl6"]
+[ext_resource type="PackedScene" uid="uid://ckqdevh581cov" path="res://scenes/exit_door.tscn" id="6_h0v2e"]
+
+[node name="Entrance" type="Node3D"]
+script = ExtResource("1_rb8ey")
+min_count = 1
+max_count = 1
+metadata/_custom_type_script = "uid://d35r60aj0fuj0"
+
+[node name="exit_door" parent="." instance=ExtResource("6_h0v2e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5, -5, 8.74228e-08)
+
+[node name="side6" parent="." instance=ExtResource("3_h0v2e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.0000005, -5, -3.2406783)
+
+[node name="side3" parent="." instance=ExtResource("3_h0v2e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5, -5, 3.1566148)
+
+[node name="side7" parent="." instance=ExtResource("3_h0v2e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.9999995, -5, -3.1661994)
+
+[node name="side4" parent="." instance=ExtResource("3_h0v2e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5, -5, 3.1566143)
+
+[node name="side8" parent="." instance=ExtResource("3_h0v2e")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.0000005, -5, -5.1661987)
+
+[node name="side5" parent="side8" instance=ExtResource("3_h0v2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.322814, 0, 2.004582e-07)
+
+[node name="side9" parent="." instance=ExtResource("3_h0v2e")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.9999995, -5, 4.8338013)
+
+[node name="side5" parent="side9" instance=ExtResource("3_h0v2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.322814, 0, 2.004582e-07)
+
+[node name="side6" parent="side9" instance=ExtResource("3_h0v2e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.322814, 0, 2.004582e-07)
+
+[node name="floor_tile" parent="." instance=ExtResource("4_748pr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -5, -3)
+
+[node name="DOOR_A" parent="." instance=ExtResource("5_burl6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14080429, -5, -5.1816416)
+
+[node name="DOOR_A2" parent="." instance=ExtResource("5_burl6")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.963257, -5, -0.062916316)

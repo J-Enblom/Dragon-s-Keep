@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3 uid="uid://ckqdevh581cov"]
+
+[ext_resource type="PackedScene" uid="uid://ddumbxc3y78u1" path="res://assets/objects/wall_doorway_scaffold.gltf" id="1_syxuu"]
+[ext_resource type="Script" uid="uid://c0lif7jb4g555" path="res://scripts/exit_door.gd" id="2_yk4m6"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_yk4m6"]
+viewport_path = NodePath("wall_doorway_scaffold/wall_doorway_scaffold_door/StaticBody3D/SubViewport")
+
+[node name="exit_door" instance=ExtResource("1_syxuu")]
+
+[node name="StaticBody3D" parent="wall_doorway_scaffold/wall_doorway_scaffold_door" index="0"]
+collision_layer = 257
+script = ExtResource("2_yk4m6")
+prompt_message = "Exit Dungeon"
+
+[node name="SubViewport" type="SubViewport" parent="wall_doorway_scaffold/wall_doorway_scaffold_door/StaticBody3D" index="1"]
+transparent_bg = true
+
+[node name="Prompt" type="Label" parent="wall_doorway_scaffold/wall_doorway_scaffold_door/StaticBody3D/SubViewport" index="0"]
+visible = false
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -56.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "Prompt
+[KEY]"
+horizontal_alignment = 1
+
+[node name="Sprite3D" type="Sprite3D" parent="wall_doorway_scaffold/wall_doorway_scaffold_door/StaticBody3D" index="2"]
+transform = Transform3D(-0.9999619, 0, -0.008726574, 0, 1, 0, 0.008726574, 0, -0.9999619, 0.7774009, 1.7366128, -0.50072765)
+texture = SubResource("ViewportTexture_yk4m6")

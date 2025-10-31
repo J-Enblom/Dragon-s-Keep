@@ -1,0 +1,98 @@
+[gd_scene load_steps=10 format=3 uid="uid://8w5pbar3u6mq"]
+
+[ext_resource type="Script" uid="uid://cp2ghxvobqi75" path="res://rooms/room_chest.gd" id="1_g8wy3"]
+[ext_resource type="PackedScene" uid="uid://crppn5o62xn43" path="res://scenes/wall_opening.tscn" id="2_lo85s"]
+[ext_resource type="PackedScene" uid="uid://c7rblbqqdgssp" path="res://assets/objects/wall_pillar.gltf" id="3_2371v"]
+[ext_resource type="PackedScene" uid="uid://nubnq78720q7" path="res://scenes/chest.tscn" id="4_g8wy3"]
+[ext_resource type="PackedScene" uid="uid://jjuhewafsywc" path="res://assets/objects/wall.gltf" id="4_oftf5"]
+[ext_resource type="PackedScene" uid="uid://bkuwvmo6xkujk" path="res://scenes/floor_tile.tscn" id="5_03fn7"]
+[ext_resource type="PackedScene" uid="uid://drs5fdvv7emu3" path="res://assets/objects/torch_mounted.gltf" id="6_0nx30"]
+[ext_resource type="PackedScene" uid="uid://cynf5bridaum3" path="res://assets/objects/crates_stacked.gltf" id="7_1n6sv"]
+[ext_resource type="PackedScene" uid="uid://dio7su3ujj3jj" path="res://assets/objects/banner_patternA_blue.gltf" id="9_kolii"]
+
+[node name="room_chest" type="Node3D"]
+script = ExtResource("1_g8wy3")
+min_count = 15
+max_count = 30
+metadata/_custom_type_script = "uid://d35r60aj0fuj0"
+
+[node name="door_models" type="Node3D" parent="."]
+
+[node name="DOOR?_A" parent="door_models" instance=ExtResource("2_lo85s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, -5)
+
+[node name="DOOR?_B" parent="door_models" instance=ExtResource("2_lo85s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 5)
+
+[node name="DOOR?_C" parent="door_models" instance=ExtResource("2_lo85s")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, -5, 2.1855695e-07)
+
+[node name="wall_models" type="Node3D" parent="."]
+
+[node name="WALL_A" parent="wall_models" instance=ExtResource("3_2371v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, -5)
+visible = false
+
+[node name="WALL_B" parent="wall_models" instance=ExtResource("3_2371v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 5)
+visible = false
+
+[node name="WALL_C" parent="wall_models" instance=ExtResource("3_2371v")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, -5, 2.1855695e-07)
+visible = false
+
+[node name="WALL_D" parent="wall_models" instance=ExtResource("3_2371v")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, -5, -2.1855695e-07)
+
+[node name="chest2" parent="wall_models" instance=ExtResource("4_g8wy3")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.2071354, -4.95, 0.024729047)
+
+[node name="layout" type="Node3D" parent="."]
+
+[node name="side7" parent="layout" instance=ExtResource("4_oftf5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.9999995, -5, -3.1627069)
+
+[node name="side6" parent="layout" instance=ExtResource("4_oftf5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.0000005, -5, -3.166199)
+
+[node name="floor_tile" parent="layout" instance=ExtResource("5_03fn7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -5, -3)
+
+[node name="side" parent="layout" instance=ExtResource("4_oftf5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2080512, -5, -5)
+
+[node name="side3" parent="layout" instance=ExtResource("4_oftf5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5, -5, 3.1566148)
+
+[node name="side4" parent="layout" instance=ExtResource("4_oftf5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5, -5, 3.1113389)
+
+[node name="side5" parent="layout" instance=ExtResource("4_oftf5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1486816, -5, -5)
+
+[node name="side2" parent="layout" instance=ExtResource("4_oftf5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1861062, -5, 5)
+
+[node name="side8" parent="layout" instance=ExtResource("4_oftf5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2379162, -5, 5)
+
+[node name="torch_mounted2" parent="layout" instance=ExtResource("6_0nx30")]
+transform = Transform3D(-0.029422015, 0, 0.9995671, 0, 1, 0, -0.9995671, 0, -0.029422015, -4.7491994, -2.616414, 3.100182)
+
+[node name="torch_mounted3" parent="layout" instance=ExtResource("6_0nx30")]
+transform = Transform3D(-0.029422015, 0, 0.9995671, 0, 1, 0, -0.9995671, 0, -0.029422015, -4.92736, -2.616414, -2.9525456)
+
+[node name="torch_mounted4" parent="layout" instance=ExtResource("6_0nx30")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 4.7393894, -2.616414, -3.1942225)
+
+[node name="torch_mounted5" parent="layout" instance=ExtResource("6_0nx30")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 4.7393894, -2.616414, 3.0828724)
+
+[node name="crates_stacked2" parent="layout" instance=ExtResource("7_1n6sv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1730404, -4.949996, -3.6140075)
+
+[node name="banner_patternA_blue2" parent="layout" instance=ExtResource("9_kolii")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.93641, -4.8608866, -4.9070663)
+
+[node name="banner_patternA_blue3" parent="layout" instance=ExtResource("9_kolii")]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 4.687955, -4.8608866, 0.110334456)

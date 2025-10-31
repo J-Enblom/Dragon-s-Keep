@@ -1,0 +1,61 @@
+[gd_scene load_steps=2 format=3 uid="uid://bf7a8l2iuila7"]
+
+[ext_resource type="Script" uid="uid://quehpqy034md" path="res://scripts/tool_tip.gd" id="1_bone2"]
+
+[node name="ToolTip" type="Popup"]
+oversampling_override = 1.0
+position = Vector2i(25, 150)
+size = Vector2i(200, 100)
+visible = true
+min_size = Vector2i(200, 100)
+max_size = Vector2i(200, 100)
+script = ExtResource("1_bone2")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+custom_minimum_size = Vector2(200, 100)
+offset_right = 200.0
+offset_bottom = 100.0
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="ColorRect" type="ColorRect" parent="NinePatchRect"]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.3955725, 0.22835311, 0.054103203, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="NinePatchRect"]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 101.0
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NinePatchRect/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ItemName" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "<ItemName>"
+horizontal_alignment = 1
+
+[node name="ItemInfo" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="destroy" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Left-click to destroy"
+horizontal_alignment = 1

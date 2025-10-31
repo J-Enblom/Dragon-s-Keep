@@ -1,0 +1,45 @@
+{
+  "column_properties": {
+    "res://general_items_table_import.tres": {
+      "metadata/_custom_type_script": {
+        "visibility": 0
+      },
+      "resource_local_to_scene": {
+        "visibility": 0
+      },
+      "resource_name": {
+        "visibility": 0
+      }
+    },
+    "res://imports/general_items_table_import.tres": {
+      "metadata/_custom_type_script": {
+        "visibility": 0
+      },
+      "resource_local_to_scene": {
+        "visibility": 0
+      },
+      "resource_name": {
+        "visibility": 0
+      }
+    },
+    "res://items/general_items/": {
+      "metadata/_custom_type_script": {
+        "visibility": 0
+      },
+      "resource_local_to_scene": {
+        "visibility": 0
+      },
+      "resource_name": {
+        "visibility": 0
+      }
+    }
+  },
+  "recent_paths": [
+    "res://items/general_items/",
+    "res://general_items_table_import.tres",
+    "res://imports/general_items_table_import.tres"
+  ],
+  "table_functions": {
+
+  }
+}

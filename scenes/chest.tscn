@@ -1,0 +1,77 @@
+[gd_scene load_steps=8 format=3 uid="uid://nubnq78720q7"]
+
+[ext_resource type="PackedScene" uid="uid://b224xi8477cp0" path="res://assets/objects/chest.gltf" id="1_oii8l"]
+[ext_resource type="Script" uid="uid://be8g33uk4mbl4" path="res://scripts/chest.gd" id="2_sy5e1"]
+[ext_resource type="AudioStream" uid="uid://73ybsyn6gr5o" path="res://assets/sounds/sound_effects/Minecraft Chest (Open and Close) - Sound Effect (HD).mp3" id="3_gqd3d"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_sy5e1"]
+viewport_path = NodePath("chest/StaticBody3D/SubViewport")
+
+[sub_resource type="Animation" id="Animation_gqd3d"]
+length = 0.001
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("chest/chest_lid")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_sy5e1"]
+resource_name = "open"
+tracks/0/type = "rotation_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("chest/chest_lid")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 1, 1, -0.41847745, 0, 0, 0.9082272)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yue2o"]
+_data = {
+&"RESET": SubResource("Animation_gqd3d"),
+&"open": SubResource("Animation_sy5e1")
+}
+
+[node name="chest2" instance=ExtResource("1_oii8l")]
+
+[node name="StaticBody3D" parent="chest" index="1"]
+collision_layer = 257
+collision_mask = 257
+script = ExtResource("2_sy5e1")
+prompt_message = "Open"
+
+[node name="SubViewport" type="SubViewport" parent="chest/StaticBody3D" index="1"]
+transparent_bg = true
+
+[node name="Prompt" type="Label" parent="chest/StaticBody3D/SubViewport" index="0"]
+visible = false
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -56.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "Prompt
+[KEY]"
+horizontal_alignment = 1
+
+[node name="Sprite3D" type="Sprite3D" parent="chest/StaticBody3D" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7366128, 0.63217723)
+texture = SubResource("ViewportTexture_sy5e1")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="chest/StaticBody3D" index="3"]
+stream = ExtResource("3_gqd3d")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1"]
+libraries = {
+&"": SubResource("AnimationLibrary_yue2o")
+}
+
+[connection signal="interacted" from="chest/StaticBody3D" to="chest/StaticBody3D" method="_on_interacted"]

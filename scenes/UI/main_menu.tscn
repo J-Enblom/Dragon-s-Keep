@@ -1,0 +1,136 @@
+[gd_scene load_steps=2 format=3 uid="uid://dcrfdogr4hdhv"]
+
+[ext_resource type="Script" uid="uid://do7pm52ohkk5a" path="res://scripts/main_menu.gd" id="1_qwnig"]
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_qwnig")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -41.0
+offset_right = -1.0
+offset_bottom = 40.0
+scale = Vector2(50.559998, 27.8)
+mouse_filter = 2
+color = Color(0.13020048, 0.16346431, 0.46525443, 1)
+
+[node name="Title" type="Label" parent="."]
+offset_right = 1920.0
+offset_bottom = 500.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 250
+text = "Dragon's Keep"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+offset_top = 500.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="MainButtons" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="run" type="Button" parent="CenterContainer/MainButtons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "NEW RUN"
+
+[node name="highscore" type="Button" parent="CenterContainer/MainButtons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "HIGHSCORE"
+
+[node name="credits" type="Button" parent="CenterContainer/MainButtons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "CREDITS"
+
+[node name="Quit" type="Button" parent="CenterContainer/MainButtons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "QUIT"
+
+[node name="HighscoreMenu" type="VBoxContainer" parent="CenterContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Score" type="Label" parent="CenterContainer/HighscoreMenu"]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 120
+text = "Highscore: 0"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="back" type="Button" parent="CenterContainer/HighscoreMenu"]
+custom_minimum_size = Vector2(353, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 75
+text = "Back
+"
+
+[node name="CreditsMenu" type="VBoxContainer" parent="CenterContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="CenterContainer/CreditsMenu"]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 120
+text = "A Game by Johen756"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="CharacterSelect" type="VBoxContainer" parent="CenterContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/CharacterSelect"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="class" type="Button" parent="CenterContainer/CharacterSelect/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "Knight"
+
+[node name="Label" type="Label" parent="CenterContainer/CharacterSelect/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "STR: 2 HP: 2 Armor: 1"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CenterContainer/CharacterSelect"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="class2" type="Button" parent="CenterContainer/CharacterSelect/HBoxContainer2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "Barbarian"
+
+[node name="Label" type="Label" parent="CenterContainer/CharacterSelect/HBoxContainer2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 72
+text = "STR: 2 HP: 4 Armor: 0"
+
+[node name="back2" type="Button" parent="CenterContainer/CharacterSelect"]
+custom_minimum_size = Vector2(353, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 75
+text = "Back
+"
+
+[connection signal="pressed" from="CenterContainer/MainButtons/run" to="." method="_on_run_pressed"]
+[connection signal="pressed" from="CenterContainer/MainButtons/highscore" to="." method="_on_highscore_pressed"]
+[connection signal="pressed" from="CenterContainer/MainButtons/credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="CenterContainer/MainButtons/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="CenterContainer/HighscoreMenu/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="CenterContainer/CharacterSelect/HBoxContainer/class" to="." method="_on_class_pressed"]
+[connection signal="pressed" from="CenterContainer/CharacterSelect/HBoxContainer2/class2" to="." method="_on_class_2_pressed"]
+[connection signal="pressed" from="CenterContainer/CharacterSelect/back2" to="." method="_on_back_pressed"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://73ybsyn6gr5o"
+path="res://.godot/imported/Minecraft Chest (Open and Close) - Sound Effect (HD).mp3-235f5f8a1a5f468be7beafc8b7764bc8.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/sound_effects/Minecraft Chest (Open and Close) - Sound Effect (HD).mp3"
+dest_files=["res://.godot/imported/Minecraft Chest (Open and Close) - Sound Effect (HD).mp3-235f5f8a1a5f468be7beafc8b7764bc8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Key" load_steps=3 format=3 uid="uid://bot25k61tttdq"]
+
+[ext_resource type="Script" uid="uid://co4hnorai4feu" path="res://items/key.gd" id="1_vahv6"]
+[ext_resource type="Texture2D" uid="uid://c024k7lgv3lki" path="res://assets/icons/key.png" id="2_t1dsc"]
+
+[resource]
+script = ExtResource("1_vahv6")
+name = "test"
+texture = ExtResource("2_t1dsc")
+metadata/_custom_type_script = "uid://co4hnorai4feu"
